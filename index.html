@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glove80 typing practice</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Glove80 typing practice</h1>
+    </div>
+    <div class="layout-name">
+      <strong id="layout-title">No layout loaded</strong>
+      <span id="layout-layer">Base layer</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="segment" id="counts" role="group" aria-label="Word count">
+      <button type="button" data-count="10">10</button>
+      <button type="button" data-count="25" aria-pressed="true">25</button>
+      <button type="button" data-count="50">50</button>
+      <button type="button" data-count="100">100</button>
+    </div>
+    <div class="toggles">
+      <button type="button" id="capitals" aria-pressed="false">Capitals</button>
+      <button type="button" id="punctuation" aria-pressed="false">Punctuation</button>
+      <button type="button" id="numbers" aria-pressed="false">Numbers</button>
+    </div>
+    <button type="button" class="file-btn" id="load">Load layout</button>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+  </div>
+
+  <div id="error" class="error-banner" role="status"></div>
+  <div class="stats" id="stats"></div>
+  <div class="passage-wrap">
+    <div id="passage" class="passage"></div>
+  </div>
+  <p id="hint" class="hint"></p>
+  <div id="board-fit" class="board-fit">
+    <div id="board" class="board"></div>
+  </div>
+  <p class="footer">The next key is marked on the board. A miss is marked in the text and you continue. Tab starts a new test.</p>
+  <div class="drop">Drop the layout file</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
