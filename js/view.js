@@ -57,23 +57,9 @@ function buildBoard() {
     const main = document.createElement("span");
     main.className = "main";
     key.append(sup, main);
-    key.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      event.preventDefault();
-      key.setPointerCapture(event.pointerId);
-      keyPointer?.down(position.index);
-    });
-    key.addEventListener("pointerup", () => keyPointer?.up(position.index));
-    key.addEventListener("pointercancel", () => keyPointer?.up(position.index));
     board.append(key);
     keyEls.push(key);
   }
-}
-
-let keyPointer = null;
-
-export function setKeyPointer(handler) {
-  keyPointer = handler;
 }
 
 export function fitBoard() {

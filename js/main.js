@@ -11,7 +11,6 @@ import {
   setError,
   setHighlights,
   setHint,
-  setKeyPointer,
   showLayout,
 } from "./view.js";
 
@@ -36,10 +35,6 @@ let timer = 0;
 applySettingsToControls();
 renderWelcome();
 restoreLayout();
-setKeyPointer({
-  down: (index) => holdLayerKey(index),
-  up: (index) => releaseLayerKey(index),
-});
 
 els.file.addEventListener("change", () => {
   const file = els.file.files?.[0];
@@ -286,15 +281,31 @@ function paint() {
   }
   const next = test.text[test.index];
   const places = next == null ? [] : placementsFor(layout, next);
+  const onBase = places.some((place) => place.layerIndex === BASE_LAYER);
   const here = places.find((place) => place.layerIndex === shownLayer) ?? null;
   const elsewhere = places.filter((place) => place.layerIndex !== shownLayer);
-  const targets = new Set(here ? here.keys.map((found) => found.key.index) : []);
-  for (const place of elsewhere) {
-    for (const key of place.holds) targets.add(key.index);
+  const targets = new Set();
+  // A character on the base layer is typed there. Layer keys are highlighted
+  // only when the character is missing from the base layer.
+  if (onBase) {
+    for (const place of places) {
+      if (place.layerIndex !== BASE_LAYER) continue;
+      for (const found of place.keys) targets.add(found.key.index);
+    }
+  } else {
+    if (here) {
+      for (const found of here.keys) targets.add(found.key.index);
+    }
+    for (const place of elsewhere) {
+      for (const key of place.holds) targets.add(key.index);
+    }
   }
-  const needsShift = Boolean(here?.keys.some((found) => found.needsShift));
+  const shiftPlaces = onBase
+    ? places.filter((place) => place.layerIndex === BASE_LAYER)
+    : here ? [here] : [];
+  const needsShift = shiftPlaces.some((place) => place.keys.some((found) => found.needsShift));
   const shifts = needsShift ? primaryShiftKeys(layout, BASE_LAYER) : [];
-  const hand = here?.keys[0]?.position.hand;
+  const hand = shiftPlaces[0]?.keys[0]?.position.hand;
   const preferredShifts = preferHand(shifts, hand, true);
   const preferred = new Set(indexesOf(preferredShifts.length ? preferredShifts : shifts));
   setHighlights({
@@ -303,7 +314,7 @@ function paint() {
     otherShifts: indexesOf(shifts).filter((index) => !preferred.has(index) && !targets.has(index)),
     hitIndex,
   });
-  setHint(hintFor(next, here, elsewhere, preferredShifts.length ? preferredShifts : shifts));
+  setHint(hintFor(next, here, elsewhere, preferredShifts.length ? preferredShifts : shifts, onBase));
 }
 
 function preferHand(keys, hand, opposite) {
@@ -319,28 +330,33 @@ function indexesOf(keys) {
   return keys.map((key) => key.index);
 }
 
-function hintFor(next, here, elsewhere, shifts) {
+function hintFor(next, here, elsewhere, shifts, onBase) {
   const name = next === " " ? "space" : next;
   if (!here && !elsewhere.length) {
     return `<strong>${escapeHtml(name)}</strong> is not on this layout.`;
   }
   const parts = [];
-  if (here) {
+  const shown = onBase
+    ? elsewhere.find((place) => place.layerIndex === 0) ?? (here?.layerIndex === 0 ? here : null)
+    : here;
+  if (shown) {
     const steps = [];
-    if (here.keys.some((found) => found.needsShift)) {
+    if (shown.keys.some((found) => found.needsShift)) {
       const shift = shifts[0];
       steps.push(shift
         ? `${KEY_POSITIONS[shift.index].hand === "L" ? "left" : "right"} shift`
         : "shift");
     }
-    steps.push(here.keys[0].where);
+    steps.push(shown.keys[0].where);
     parts.push(steps.join(", then "));
   }
-  const layerNames = [...new Set(
-    elsewhere.filter((place) => place.layerIndex !== 0).map((place) => layout.layers[place.layerIndex].name),
-  )];
-  if (layerNames.length) parts.push(`hold ${layerNames.join(" or ")}`);
-  if (elsewhere.some((place) => place.layerIndex === 0)) parts.push("release for the base layer");
+  if (!onBase) {
+    const layerNames = [...new Set(
+      elsewhere.filter((place) => place.layerIndex !== 0).map((place) => layout.layers[place.layerIndex].name),
+    )];
+    if (layerNames.length) parts.push(`hold ${layerNames.join(" or ")}`);
+  }
+  if (onBase && shownLayer !== BASE_LAYER) parts.push("release for the base layer");
   return `<strong>${escapeHtml(name)}</strong> · ${parts.join(", or ")}`;
 }
 
