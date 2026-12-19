@@ -18,6 +18,7 @@ import {
 const BASE_LAYER = 0;
 const STORAGE_LAYOUT = "getp.layout";
 const STORAGE_SETTINGS = "getp.settings";
+const DEFAULT_LAYOUT = "Glorious Engrammer v52 - Custom.json";
 
 const els = mount();
 
@@ -180,13 +181,23 @@ function useLayout(data, raw) {
   newTest();
 }
 
-function restoreLayout() {
+async function restoreLayout() {
   const raw = localStorage.getItem(STORAGE_LAYOUT);
-  if (!raw) return;
+  if (raw) {
+    try {
+      useLayout(JSON.parse(raw), raw);
+      return;
+    } catch {
+      localStorage.removeItem(STORAGE_LAYOUT);
+    }
+  }
   try {
-    useLayout(JSON.parse(raw), raw);
+    const response = await fetch(DEFAULT_LAYOUT);
+    if (!response.ok) return;
+    const text = await response.text();
+    useLayout(JSON.parse(text), text);
   } catch {
-    localStorage.removeItem(STORAGE_LAYOUT);
+    // The welcome screen stays up if the bundled layout cannot be loaded.
   }
 }
 
