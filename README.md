@@ -2,7 +2,7 @@
 
 A Monkeytype-style typing drill for the [MoErgo Glove80](https://www.moergo.com/). Load a Glove80 layout JSON, and the page draws the real key geometry and highlights the next key.
 
-The personal keymap is not in this repository. Load your own layout file in the browser. The layout stays in `localStorage` under `getp.layout`. Do not commit that JSON.
+The bundled layout is `Glorious Engrammer v52 - Custom.json`. If the browser has no saved layout, the page loads that file. You can also load your own Glove80 layout JSON. The layout stays in `localStorage` under `getp.layout`.
 
 ## Run it
 
@@ -16,17 +16,17 @@ start.bat
 
 That starts `python -m http.server 4173` if the port is free, then opens [http://127.0.0.1:4173/](http://127.0.0.1:4173/). The server console window is titled GETP; the page itself is **Glove80 typing practice**.
 
-On other systems, serve the same directory with Python and open the same address:
+On other systems, serve the same directory and open the same address. On Linux, `python` may be missing:
 
 ```sh
-python -m http.server 4173
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
 After editing JS or CSS, hard-reload. Module URLs are cached per URL; a normal refresh often shows the old page.
 
 ## Load a layout
 
-Drop a Glove80 layout JSON on the page, or use **Load layout**. The file must have `keyboard: "glove80"` and 80 keys on every layer. Layers are parallel to `layer_names`.
+The page loads the bundled layout when no layout is saved. To use another file, drop a Glove80 layout JSON on the page, or use **Load layout**. The file must have `keyboard: "glove80"` and 80 keys on every layer. Layers are parallel to `layer_names`.
 
 A key is `{ value, params, decoration }`. Parsed behaviors include `&kp`, `&none`, `&trans`, `&magic`, and custom expressions. Hold-tap’s first binding is the hold and the second is the tap.
 
@@ -54,12 +54,12 @@ The next key is marked on the board. A hint under the passage names the characte
 
 The shown layer does not follow the next character. It changes only while you hold a layer key.
 
-- Pointer down and up on an on-screen layer key holds and releases that layer. This is the reliable path. ZMK hold-tap often sends no keydown while a layer is held, so a physical hold may be invisible to the browser.
+- Clicking or holding an on-screen key does not change the displayed layer. Layer changes come from the keyboard.
 - A keyboard key holds its layer only when the next character is on that layer and is not already available, unshifted, on the layer currently shown. Tapping a letter or space still types it.
 - Tab and Backspace are not used as layer holds.
 - Holds stack. The last one wins. Releasing returns to the still-held layer, or to the base layer.
 
-If the next character is on the shown layer, that key is highlighted (and every other key on this layer that produces it). If it is only on other layers, the entry keys are highlighted, not the key inside the closed layer. A character that exists on several layers is highlighted on all of them: the key while that layer is shown, the entry key while it is not.
+Only the next key to type is highlighted. A key that was typed correctly is not highlighted. If the next character is on the base layer, that base-layer key is highlighted and a layer key is not. A layer key is highlighted only when the character is missing from the base layer. If the character is only on other layers, the entry keys are highlighted, not the key inside the closed layer.
 
 Shift is an outline on the shift key, with the opposite hand preferred. Symbol keycodes such as `EXCL` already include Shift in the firmware, so one tap produces the symbol.
 
@@ -79,8 +79,8 @@ Momentary layer holds are `thumb`, `space`, `thumb_ht`, `stumb`, `sl_nomod`, and
 | `js/words.js` | Word list and passage generation |
 | `js/practice.js` | Test state, misses, WPM, accuracy |
 | `start.bat` | Serve the app |
-| `AGENTS.md` | Stack, structure, conventions, and implementation notes |
-| `docs/NOW.md` | Current status, next steps, and open questions |
-| `docs/decisions.md` | Notable decisions and their rationale |
+| `Glorious Engrammer v52 - Custom.json` | Bundled default layout |
+| `DEVELOPMENT.md` | Implementation notes for continuing the project |
+| `AGENTS.md` | Stack, structure, conventions, and key commands |
 
 Key positions come from ZMK `glove80-layouts.dtsi`. Finger colors mark pinky, ring, middle, index, and thumb. There are no homing bumps and no brighter home row.
