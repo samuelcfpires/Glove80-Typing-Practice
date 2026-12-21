@@ -51,11 +51,11 @@ Symbol keycodes such as `EXCL` already include Shift in the firmware, so one tap
 
 The shown layer does **not** follow the next character. It changes only while the user holds a layer key.
 
-- Pointer down and up on an on-screen layer key holds and releases that layer. This is the reliable path. ZMK hold-tap often sends no keydown while a layer is held, so a physical hold may be invisible to the browser.
+- Clicking or holding an on-screen key does not change the displayed layer. Layer changes come from the keyboard.
 - A keyboard key holds its layer only when the next character is on that layer and is not already available, unshifted, on the layer currently shown. Tapping `r` or space still types them.
 - Tab restarts the test. Backspace edits. Neither is stolen as a layer hold. Enter restarts a finished test.
 - Holds stack. The last one wins. Releasing returns to the still-held layer, or to the base layer.
-- If the next character is on the shown layer, highlight that key (and every other key on this layer that produces it). If it is only on other layers, highlight the entry keys, not the key inside the closed layer. A character that exists on several layers is highlighted on all of them: the key while that layer is shown, the entry key while it is not.
+- If the next character is on the base layer, highlight that base-layer key and do not highlight a layer key. Highlight a layer key only when the character is not on the base layer. If it is only on other layers, highlight the entry keys, not the key inside the closed layer.
 - Shift is an outline (`.want-shift` / `.want-shift-alt`), opposite hand preferred.
 - Hints say “hold World or Number”, never “hold Enthium”. If the base layer has the character but another layer is showing, say “release for the base layer”.
 
@@ -102,6 +102,8 @@ Drops are in the key’s own pixels, before the board scale:
 ## Decisions that were reverted
 
 - Do not auto-switch the shown layer to wherever the next character lives.
+- Do not change the displayed layer from a mouse click or mouse hold on an on-screen key.
+- Do not highlight a layer key when the next character is already on the base layer.
 - Do not treat punctuation weights as absolute appearance rates.
 - Do not require the passage to end on a finished sentence.
 - Do not center digits by putting their shift symbol in normal flow. That was the old “don’t center the numbers” fix. Numbers are now aligned with the other shifted keys, with the symbol absolutely positioned at the top.
