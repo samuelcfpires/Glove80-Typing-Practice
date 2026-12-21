@@ -2,7 +2,7 @@
 
 Handoff for continuing this project in another chat. The app is a Monkeytype-style typing drill for the MoErgo Glove80. It loads a Glove80 layout JSON, draws the real key geometry, and highlights the next key. The page title and heading are **Glove80 typing practice**. There is no “GETP” on the page. The window title in `start.bat` is still GETP; that is only the server console.
 
-The personal keymap is not in the repo. It is stored in the browser under `localStorage` key `getp.layout`. An example file used during development was a Glorious Engrammer v52 layout (`keyboard: "glove80"`, 30 layers, base layer name Enthium). Do not commit that JSON.
+The bundled layout is `Glorious Engrammer v52 - Custom.json` (`keyboard: "glove80"`, 30 layers, base layer Enthium, 80 keys). It is stored in the browser under `localStorage` key `getp.layout`. When that key is missing, the app fetches the bundled file. The owner asked for this JSON to stay in the repo.
 
 ## Run it
 
@@ -12,7 +12,7 @@ Vanilla ES modules, no build step. `file://` cannot load the modules.
 start.bat
 ```
 
-That starts `python -m http.server 4173` from the project directory if the port is free, then opens `http://127.0.0.1:4173/`. Node is not required. After editing JS or CSS, hard-reload. Module URLs are cached per URL; a normal refresh often shows the old page.
+That starts `python -m http.server 4173` from the project directory if the port is free, then opens `http://127.0.0.1:4173/`. On Linux, `python` may be missing; use `python3 -m http.server 4173 --bind 127.0.0.1`. Node is not required. After editing JS or CSS, hard-reload. Module URLs are cached per URL; a normal refresh often shows the old page.
 
 Git identity is already set. Do not change git config. Commit only when asked. Do not force-push `master`.
 
@@ -29,6 +29,7 @@ Git identity is already set. Do not change git config. Commit only when asked. D
 | `js/view.js` | Draw the board, paint labels, highlight, render the passage |
 | `js/words.js` | Word list and passage generation |
 | `js/practice.js` | Test state, misses, WPM, accuracy |
+| `Glorious Engrammer v52 - Custom.json` | Bundled default layout |
 | `start.bat` | Serve the app |
 
 `localStorage`: `getp.layout` is the raw JSON. `getp.settings` is `{ count, capitals, punctuation, numbers }`. Word counts are 10, 25, 50, 100. Default count is 25. Capitals, punctuation, and numbers start off.
@@ -61,7 +62,7 @@ The shown layer does **not** follow the next character. It changes only while th
 
 ## Practice
 
-A miss does not stop the test. The expected character stays, it is marked `.bad`, and input advances. Backspace undoes one miss or one correct character. A finished test ignores backspace. WPM is `index / 5`. Accuracy is correct / (correct + incorrect).
+A miss does not stop the test. The expected character stays, it is marked `.bad`, and input advances. Backspace undoes one miss or one correct character. A finished test ignores backspace. WPM is `(index / 5) / minutes`, or `0` when no time has elapsed. Accuracy is correct / (correct + incorrect).
 
 Only the next key to type is highlighted. A key that was typed correctly is not highlighted.
 
