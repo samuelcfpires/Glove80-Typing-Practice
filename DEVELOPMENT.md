@@ -63,6 +63,8 @@ The shown layer does **not** follow the next character. It changes only while th
 
 A miss does not stop the test. The expected character stays, it is marked `.bad`, and input advances. Backspace undoes one miss or one correct character. A finished test ignores backspace. WPM is `index / 5`. Accuracy is correct / (correct + incorrect).
 
+Only the next key to type is highlighted. A key that was typed correctly is not highlighted.
+
 The passage uses normal spaces and `white-space: pre-wrap`. The caret is `.char.current::before`. Untyped letters, including the current one, use the faint color. Typed letters use the text color. Misses are red. The passage is a fixed block of about four lines.
 
 ### Punctuation mode

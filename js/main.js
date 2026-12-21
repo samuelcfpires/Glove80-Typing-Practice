@@ -28,8 +28,6 @@ let shownLayer = 0;
 let displayedLayer = 0;
 // Base-layer keys the user is currently holding, in the order they were pressed.
 let activeHolds = [];
-let hitIndex = null;
-let hitTimer = 0;
 let timer = 0;
 
 applySettingsToControls();
@@ -108,7 +106,6 @@ function onKeyDown(event) {
   if (event.key === "Backspace") {
     event.preventDefault();
     backspace(test);
-    hitIndex = null;
     paint();
     return;
   }
@@ -123,20 +120,7 @@ function onKeyDown(event) {
   if (event.key.length !== 1) return;
   event.preventDefault();
   if (event.repeat) return;
-  const outcome = inputChar(test, event.key, performance.now());
-  if (outcome === "ok") {
-    const previous = test.text[test.index - 1];
-    const places = placementsFor(layout, previous);
-    const here = places.find((place) => place.layerIndex === shownLayer) ?? places[0];
-    hitIndex = here?.keys[0]?.key.index ?? null;
-    window.clearTimeout(hitTimer);
-    hitTimer = window.setTimeout(() => {
-      hitIndex = null;
-      paint();
-    }, 140);
-  } else {
-    hitIndex = null;
-  }
+  inputChar(test, event.key, performance.now());
   paint();
   if (test.finishedAt) stopClock();
   else startClock();
@@ -201,7 +185,6 @@ function newTest() {
   const charset = practiceCharset(layout);
   const text = generatePassage(settings.count, charset, settings);
   test = createTest(text);
-  hitIndex = null;
   activeHolds = [];
   shownLayer = BASE_LAYER;
   stopClock();
@@ -276,7 +259,7 @@ function paint() {
   }
   if (test.finishedAt) {
     setHint("<strong>Done.</strong> Tab or Enter for a new test.");
-    setHighlights({ hitIndex });
+    setHighlights({});
     return;
   }
   const next = test.text[test.index];
@@ -312,7 +295,6 @@ function paint() {
     targetIndexes: [...targets],
     preferredShifts: [...preferred].filter((index) => !targets.has(index)),
     otherShifts: indexesOf(shifts).filter((index) => !preferred.has(index) && !targets.has(index)),
-    hitIndex,
   });
   setHint(hintFor(next, here, elsewhere, preferredShifts.length ? preferredShifts : shifts, onBase));
 }

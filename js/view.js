@@ -209,7 +209,7 @@ function keyFace(legend, shiftLegend) {
   return { main, sup };
 }
 
-export function setHighlights({ targetIndex, targetIndexes, preferredShifts, otherShifts, missIndex, hitIndex }) {
+export function setHighlights({ targetIndex, targetIndexes, preferredShifts, otherShifts, missIndex }) {
   keyEls.forEach((el) => {
     el.classList.remove("want", "want-shift", "want-shift-alt", "miss", "hit");
   });
@@ -218,7 +218,6 @@ export function setHighlights({ targetIndex, targetIndexes, preferredShifts, oth
   for (const index of preferredShifts ?? []) keyEls[index]?.classList.add("want-shift");
   for (const index of otherShifts ?? []) keyEls[index]?.classList.add("want-shift-alt");
   if (missIndex != null) keyEls[missIndex]?.classList.add("miss");
-  if (hitIndex != null) keyEls[hitIndex]?.classList.add("hit");
 }
 
 export function renderPassage(test) {
