@@ -10,11 +10,11 @@ The app is vanilla ES modules in the browser. A build step and a Node runtime wo
 
 ## Bundled Engrammer layout
 
-`Glorious Engrammer v52 - Custom.json` is the default layout: keyboard `glove80`, base layer Enthium, 30 layers, 80 keys each. When `localStorage` has no `getp.layout`, the app fetches that file. `DEVELOPMENT.md` originally said to keep the personal keymap out of the repo. The owner asked for the file to be added, so it stays. The older “do not commit” sentences in `DEVELOPMENT.md` and `README.md` are stale.
+`Glorious Engrammer v52 - Custom.json` is the default layout: keyboard `glove80`, base layer Enthium, 30 layers, 80 keys each. When `localStorage` has no `getp.layout`, the app fetches that file. The earlier handoff said to keep the personal keymap out of the repo. The owner asked for the file to be added, so it stays. The “do not commit” sentence still in `README.md` is stale.
 
 ## The keyboard changes the layer
 
-The shown layer stays where it is until a keyboard layer hold changes it. It does not jump to the layer that holds the next character. A mouse click or hold on an on-screen key leaves the displayed layer unchanged. A keyboard key holds its layer only when the next character is on that layer and is not already available, unshifted, on the layer currently shown, so a tap of `r` or space still types. Holds stack. The last one wins. Releasing returns to the still-held layer, or to the base layer. Tab restarts the test and Backspace edits, including when those keys are layer holds on the keymap.
+The shown layer stays where it is until a keyboard layer hold changes it. It does not jump to the layer that holds the next character. Auto-switching the shown layer to wherever the next character lives was tried and reverted. A mouse click or hold on an on-screen key leaves the displayed layer unchanged. A keyboard key holds its layer only when the next character is on that layer and is not already available, unshifted, on the layer currently shown, so a tap of `r` or space still types. Holds stack. The last one wins. Releasing returns to the still-held layer, or to the base layer. Tab restarts the test and Backspace edits, including when those keys are layer holds on the keymap.
 
 ## Highlight the next base-layer key
 
@@ -34,8 +34,8 @@ WPM is `(index / 5) / minutes` in `js/practice.js`. `index` counts every charact
 
 ## Punctuation weights are a mix
 
-Cook 2013 marks per 1000 words are relative weights, so the mix looks like English while the density stays high enough to practice. The passage may end on a bare word. It keeps a comma, semicolon, or colon off the final position. The full rules are in `DEVELOPMENT.md`.
+Cook 2013 marks per 1000 words are relative weights, so the mix looks like English while the density stays high enough to practice. Treating those weights as absolute appearance rates was reverted. The passage may end on a bare word. Requiring a finished sentence was reverted. A comma, semicolon, or colon stays off the final position. The weights and the corrected passage rules are in `AGENTS.md`.
 
 ## Key drawing follows the Glove80 geometry
 
-Positions come from ZMK `glove80-layouts.dtsi`. `UNIT` is 0.5. Thumb rotations stay as published, so the CSS `rotate()` matches the thumb fan. There are no homing bumps and no brighter home row. Letter keys show one capital. `placeLabel` shifts punctuation by measuring painted ink, because the em box is not the ink. Label drops, finger colors, and the reverted drawing experiments are in `DEVELOPMENT.md`.
+Positions come from ZMK `glove80-layouts.dtsi`. `UNIT` is 0.5. Thumb rotations stay as published, so the CSS `rotate()` matches the thumb fan. There are no homing bumps and no brighter home row. Homing bars were considered and left out. Letter keys show one capital. World, magic, and Emoji are words, and the icons stay off those keys unless asked. `placeLabel` shifts punctuation by measuring painted ink, because the em box is not the ink. Digits stay aligned with the other shifted keys, with the shift symbol absolutely positioned at the top. Putting that symbol in normal flow was the old attempt to center the numbers, and it pushed `!` and `@` into the middle of the key. Label drops, finger colors, and the measurement procedure are in `AGENTS.md`.

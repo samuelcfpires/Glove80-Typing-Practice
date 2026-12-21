@@ -79,6 +79,8 @@ Momentary layer holds are `thumb`, `space`, `thumb_ht`, `stumb`, `sl_nomod`, and
 | `js/words.js` | Word list and passage generation |
 | `js/practice.js` | Test state, misses, WPM, accuracy |
 | `start.bat` | Serve the app |
-| `DEVELOPMENT.md` | Implementation notes for continuing the project |
+| `AGENTS.md` | Stack, structure, conventions, and implementation notes |
+| `docs/NOW.md` | Current status, next steps, and open questions |
+| `docs/decisions.md` | Notable decisions and their rationale |
 
 Key positions come from ZMK `glove80-layouts.dtsi`. Finger colors mark pinky, ring, middle, index, and thumb. There are no homing bumps and no brighter home row.
